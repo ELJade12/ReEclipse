@@ -2,72 +2,80 @@ package jyscos;
 
 import java.util.Scanner;
 
-/** Student number: 21327332 */
-
+/**
+ * Entry point for the Jyscos Remote Stock Control System.
+ * Handles the welcome message, the main menu and the menu loop.
+ *
+ * Student number: 21327332
+ */
 public class Main {
 
-    private static final int ADD = 1;
-    private static final int VIEW = 2;
-    private static final int EDIT = 3;
-    private static final int DELETE = 4;
-    private static final int EXIT = 5;
+    /** Menu option numbers, named so the code reads clearly. */
+    private static final int ADD_PRODUCT = 1;
+    private static final int VIEW_PRODUCT = 2;
+    private static final int EDIT_PRODUCT = 3;
+    private static final int DELETE_PRODUCT = 4;
+    private static final int LIST_TYPES = 5;
+    private static final int CUSTOMERS = 6;
+    private static final int EXIT = 7;
 
+    /** Task 1: prints the welcome message. */
     private static void printWelcome() {
         System.out.println("=======================================");
         System.out.println("  Welcome to Jyscos Stock Control");
         System.out.println("=======================================");
     }
 
+    /** Task 2 (and 6, 8): prints the structured menu. */
     private static void printMenu() {
         System.out.println();
         System.out.println("--- Main Menu ---");
-        System.out.println(ADD + ". Add a new product");
-        System.out.println(VIEW + ". View a specific product");
-        System.out.println(EDIT + ". Edit the details of a specific product");
-        System.out.println(DELETE + ". Delete a specific product");
+        System.out.println(ADD_PRODUCT + ". Add a new product");
+        System.out.println(VIEW_PRODUCT + ". View a specific product");
+        System.out.println(EDIT_PRODUCT + ". Edit the details of a specific product");
+        System.out.println(DELETE_PRODUCT + ". Delete a specific product");
+        System.out.println(LIST_TYPES + ". List all product types");
+        System.out.println(CUSTOMERS + ". Customer menu");
         System.out.println(EXIT + ". Exit the program");
     }
 
-    private static int readChoice(Scanner scanner) {
-        while (true) {
-            System.out.print("Enter your choice: ");
-            String input = scanner.nextLine().trim();
-            try {
-                return Integer.parseInt(input);
-            } catch (NumberFormatException e) {
-                System.out.println("Please enter a number from the menu.");
-            }
-        }
-    }
-
+    /** Tasks 3, 5, 6 and 8: the menu loop, connected to the product and customer menus. */
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+        ProductMenu productMenu = new ProductMenu(scanner, new ProductManager());
+        CustomerMenu customerMenu = new CustomerMenu(scanner, new CustomerManager());
         printWelcome();
 
         boolean running = true;
         while (running) {
             printMenu();
-            int choice = readChoice(scanner);
+            int choice = InputHelper.readInt(scanner, "Enter your choice: ");
 
             switch (choice) {
-                case ADD:
-                    System.out.println("You selected: Add a new product.");
+                case ADD_PRODUCT:
+                    productMenu.addProduct();
                     break;
-                case VIEW:
-                    System.out.println("You selected: View a specific product.");
+                case VIEW_PRODUCT:
+                    productMenu.viewProduct();
                     break;
-                case EDIT:
-                    System.out.println("You selected: Edit a product.");
+                case EDIT_PRODUCT:
+                    productMenu.editProduct();
                     break;
-                case DELETE:
-                    System.out.println("You selected: Delete a product.");
+                case DELETE_PRODUCT:
+                    productMenu.deleteProduct();
+                    break;
+                case LIST_TYPES:
+                    productMenu.listProductTypes();
+                    break;
+                case CUSTOMERS:
+                    customerMenu.run();
                     break;
                 case EXIT:
                     System.out.println("Goodbye, thanks for using Jyscos!");
                     running = false;
                     break;
                 default:
-                    System.out.println("Invalid option. Please choose 1-5.");
+                    System.out.println("Invalid option. Please choose 1-7.");
             }
         }
         scanner.close();
