@@ -90,6 +90,39 @@ public class ProductManager {
         return matches;
     }
 
+    /**
+     * Takes items out of stock, for example when they are added to an order.
+     *
+     * @param productId the id of the product
+     * @param amount    how many to take (must be above 0 and no more than is in stock)
+     * @return true if the stock was reduced, false if the product does not exist
+     *         or there is not enough stock (nothing is changed in that case)
+     */
+    public boolean reduceStock(int productId, int amount) {
+        Product product = findById(productId);
+        if (product == null || amount <= 0 || amount > product.getQuantity()) {
+            return false;
+        }
+        product.setQuantity(product.getQuantity() - amount);
+        return true;
+    }
+
+    /**
+     * Puts items back into stock, for example when an order is cancelled.
+     *
+     * @param productId the id of the product
+     * @param amount    how many to put back (must be above 0)
+     * @return true if the stock was increased, false if the product no longer exists
+     */
+    public boolean restoreStock(int productId, int amount) {
+        Product product = findById(productId);
+        if (product == null || amount <= 0) {
+            return false;
+        }
+        product.setQuantity(product.getQuantity() + amount);
+        return true;
+    }
+
     /** @return true if there are no products */
     public boolean isEmpty() {
         return products.isEmpty();

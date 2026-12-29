@@ -29,6 +29,11 @@ public class FreshProduct extends Product {
         return Product.FRESH;
     }
 
+    @Override
+    public String getExtraDetail() {
+        return expiryDate;
+    }
+
     /** @return the expiry date as dd/mm/yyyy */
     public String getExpiryDate() {
         return expiryDate;

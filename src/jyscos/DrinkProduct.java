@@ -29,6 +29,11 @@ public class DrinkProduct extends Product {
         return Product.DRINK;
     }
 
+    @Override
+    public String getExtraDetail() {
+        return String.valueOf(volumeMl);
+    }
+
     /** @return the volume in millilitres */
     public int getVolumeMl() {
         return volumeMl;

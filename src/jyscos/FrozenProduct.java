@@ -29,6 +29,11 @@ public class FrozenProduct extends Product {
         return Product.FROZEN;
     }
 
+    @Override
+    public String getExtraDetail() {
+        return String.valueOf(storageTemperature);
+    }
+
     /** @return the storage temperature in Celsius */
     public double getStorageTemperature() {
         return storageTemperature;

@@ -43,6 +43,15 @@ public abstract class Product {
      */
     public abstract String getType();
 
+    /**
+     * Each subclass gives its own extra detail as text (the expiry date,
+     * temperature or volume). This is used when saving to a file, so the file
+     * code does not need to know which kind of product it has.
+     *
+     * @return the extra detail as text
+     */
+    public abstract String getExtraDetail();
+
     /** @return the product's unique id */
     public int getId() {
         return id;
