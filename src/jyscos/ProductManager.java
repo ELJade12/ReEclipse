@@ -55,6 +55,23 @@ public class ProductManager {
     }
 
     /**
+     * Replaces the product that has the same id as the given one (used when a
+     * product is edited in the GUI).
+     *
+     * @param updated the new version of the product
+     * @return true if a product was replaced, false if no product has that id
+     */
+    public boolean replaceProduct(Product updated) {
+        for (int i = 0; i < products.size(); i++) {
+            if (products.get(i).getId() == updated.getId()) {
+                products.set(i, updated);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
      * Deletes the product with the given id.
      *
      * @param id the id of the product to delete
