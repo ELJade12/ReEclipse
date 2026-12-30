@@ -92,8 +92,8 @@ public abstract class Product {
      * @throws IllegalArgumentException if the price is negative
      */
     public void setPrice(double price) {
-        if (price < 0) {
-            throw new IllegalArgumentException("Price cannot be negative.");
+        if (Double.isNaN(price) || Double.isInfinite(price) || price < 0) {
+            throw new IllegalArgumentException("Price must be a number and cannot be negative.");
         }
         this.price = price;
     }

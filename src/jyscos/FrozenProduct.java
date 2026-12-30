@@ -46,7 +46,7 @@ public class FrozenProduct extends Product {
      * @throws IllegalArgumentException if the temperature is not a freezing temperature
      */
     public void setStorageTemperature(double storageTemperature) {
-        if (storageTemperature > 0 || storageTemperature < -50) {
+        if (Double.isNaN(storageTemperature) || storageTemperature > 0 || storageTemperature < -50) {
             throw new IllegalArgumentException("Frozen food must be stored between -50 and 0 degrees C.");
         }
         this.storageTemperature = storageTemperature;
