@@ -69,9 +69,9 @@ public class OrderManager {
         return true;
     }
 
-    /** @return all the orders */
+    /** @return a new list of all the orders (changing it does not change the manager) */
     public ArrayList<Order> getAllOrders() {
-        return orders;
+        return new ArrayList<Order>(orders);
     }
 
     /** @return true if there are no orders */

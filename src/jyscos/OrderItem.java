@@ -30,8 +30,8 @@ public class OrderItem {
             throw new IllegalArgumentException("Product name cannot be empty.");
         }
         this.productName = productName.trim();
-        if (unitPrice < 0) {
-            throw new IllegalArgumentException("Price cannot be negative.");
+        if (Double.isNaN(unitPrice) || Double.isInfinite(unitPrice) || unitPrice < 0) {
+            throw new IllegalArgumentException("Price must be a number and cannot be negative.");
         }
         this.unitPrice = unitPrice;
         setQuantity(quantity);

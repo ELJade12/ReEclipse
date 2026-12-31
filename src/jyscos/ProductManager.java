@@ -86,9 +86,9 @@ public class ProductManager {
         return true;
     }
 
-    /** @return all the products */
+    /** @return a new list of all the products (changing it does not change the manager) */
     public ArrayList<Product> getAllProducts() {
-        return products;
+        return new ArrayList<Product>(products);
     }
 
     /**

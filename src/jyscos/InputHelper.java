@@ -209,7 +209,7 @@ public class InputHelper {
         if (text == null) {
             return false;
         }
-        String[] parts = text.split("/");
+        String[] parts = text.split("/", -1);
         if (parts.length != 3) {
             return false;
         }

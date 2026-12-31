@@ -69,9 +69,9 @@ public class CustomerManager {
         return true;
     }
 
-    /** @return all the customers */
+    /** @return a new list of all the customers (changing it does not change the manager) */
     public ArrayList<Customer> getAllCustomers() {
-        return customers;
+        return new ArrayList<Customer>(customers);
     }
 
     /** @return true if there are no customers */

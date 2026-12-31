@@ -146,4 +146,10 @@ public class ProductManagerTest {
         assertFalse(manager.restoreStock(99, 1));
         assertEquals(10, bread.getQuantity());
     }
+
+    @Test
+    public void changingTheReturnedListDoesNotChangeTheManager() {
+        manager.getAllProducts().clear();
+        assertEquals(2, manager.getAllProducts().size());
+    }
 }
