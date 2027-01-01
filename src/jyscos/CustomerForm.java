@@ -10,7 +10,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 /**
- * The form used to add a new customer or edit an existing one.
+ * This is the form used to add a new customer or edit an existing one.
  *
  * Student number: 21327332
  */
@@ -24,7 +24,7 @@ public class CustomerForm extends JPanel {
     private JTextField phoneField;
 
     /**
-     * Creates the form.
+     * This creates the form.
      *
      * @param existing the customer to edit, or null to add a new one
      */
@@ -50,7 +50,7 @@ public class CustomerForm extends JPanel {
     }
 
     /**
-     * Builds a customer from what is typed in the form.
+     * This builds a customer from what is typed in the form.
      *
      * @param id the id the customer should have
      * @return the new customer
@@ -62,7 +62,7 @@ public class CustomerForm extends JPanel {
     }
 
     /**
-     * Shows the form in a pop-up and keeps asking until the details are valid or
+     * This shows the form in a pop-up and keeps asking until the details are valid or
      * the user cancels.
      *
      * @param parent   the component the pop-up appears over

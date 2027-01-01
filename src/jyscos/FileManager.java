@@ -8,12 +8,12 @@ import java.io.IOException;
 import java.io.PrintWriter;
 
 /**
- * Saves all the records to text files and reads them back again.
- * There is one file for each kind of record, kept in one folder:
+ * This class saves all the records to text files and reads them back in again.
+ * There is one file for each kind of record, and they are all kept in one folder:
  * products.txt, customers.txt, orders.txt and orderitems.txt.
- * Each line is one record, with its fields split by the "|" character.
- * This class does no printing or reading from the console, so it can be reused
- * by the GUI and tested on its own.
+ * Each line is one record, and its fields are split up by the "|" character.
+ * It does no printing or reading from the console, so the GUI can reuse it
+ * and it can be tested on its own.
  *
  * Student number: 21327332
  */
@@ -30,9 +30,9 @@ public class FileManager {
     private String folder;
 
     /**
-     * Creates a file manager.
+     * This creates a file manager.
      *
-     * @param folder the folder the data files are kept in (made if it does not exist)
+     * @param folder the folder the data files are kept in (it is made if it does not exist)
      * @throws IllegalArgumentException if the folder name is empty
      */
     public FileManager(String folder) {
@@ -50,7 +50,7 @@ public class FileManager {
     // ---------------------------------------------------------------- saving
 
     /**
-     * Writes every product, customer and order to its file.
+     * This writes every product, customer and order to its file.
      *
      * @param products  the products to save
      * @param customers the customers to save
@@ -68,6 +68,12 @@ public class FileManager {
         saveOrders(orders);
     }
 
+    /**
+     * This writes every product to the products file, one line each.
+     *
+     * @param products the products to save
+     * @throws IOException if the file cannot be written
+     */
     private void saveProducts(ProductManager products) throws IOException {
         PrintWriter out = new PrintWriter(new FileWriter(new File(folder, PRODUCT_FILE)));
         try {
@@ -81,6 +87,12 @@ public class FileManager {
         }
     }
 
+    /**
+     * This writes every customer to the customers file, one line each.
+     *
+     * @param customers the customers to save
+     * @throws IOException if the file cannot be written
+     */
     private void saveCustomers(CustomerManager customers) throws IOException {
         PrintWriter out = new PrintWriter(new FileWriter(new File(folder, CUSTOMER_FILE)));
         try {
@@ -93,6 +105,12 @@ public class FileManager {
         }
     }
 
+    /**
+     * This writes every order to the orders file and every order line to the order items file.
+     *
+     * @param orders the orders to save
+     * @throws IOException if a file cannot be written
+     */
     private void saveOrders(OrderManager orders) throws IOException {
         PrintWriter orderOut = new PrintWriter(new FileWriter(new File(folder, ORDER_FILE)));
         PrintWriter itemOut = new PrintWriter(new FileWriter(new File(folder, ORDER_ITEM_FILE)));
@@ -113,8 +131,8 @@ public class FileManager {
     }
 
     /**
-     * Stops text from breaking the file layout: the separator character is
-     * swapped for a "/" so it cannot be mistaken for a field boundary.
+     * This stops text from breaking the layout of the file. The separator character is
+     * swapped for a "/" so it cannot be mistaken for the end of a field.
      */
     private String clean(String text) {
         return text.replace(SEPARATOR, "/");
@@ -123,8 +141,8 @@ public class FileManager {
     // --------------------------------------------------------------- loading
 
     /**
-     * Reads every record back from the files into the managers.
-     * A file that does not exist yet is treated as empty (the first run of the
+     * This reads every record back from the files into the managers.
+     * A file that does not exist yet is treated as empty (this is the first run of the
      * program). A line that cannot be understood is skipped and counted.
      *
      * @param products  where the loaded products are put
@@ -143,6 +161,13 @@ public class FileManager {
         return skipped;
     }
 
+    /**
+     * This reads the products file into the manager and skips any damaged lines.
+     *
+     * @param products the manager to fill
+     * @return how many lines were skipped
+     * @throws IOException if the file exists but cannot be read
+     */
     private int loadProducts(ProductManager products) throws IOException {
         int skipped = 0;
         File file = new File(folder, PRODUCT_FILE);
@@ -169,7 +194,7 @@ public class FileManager {
     }
 
     /**
-     * Turns one line of products.txt into a product.
+     * This turns one line of products.txt into a product.
      *
      * @throws IllegalArgumentException if the line is not a valid product
      *         (NumberFormatException is a kind of IllegalArgumentException)
@@ -196,6 +221,13 @@ public class FileManager {
         throw new IllegalArgumentException("Unknown product type: " + type);
     }
 
+    /**
+     * This reads the customers file into the manager and skips any damaged lines.
+     *
+     * @param customers the manager to fill
+     * @return how many lines were skipped
+     * @throws IOException if the file exists but cannot be read
+     */
     private int loadCustomers(CustomerManager customers) throws IOException {
         int skipped = 0;
         File file = new File(folder, CUSTOMER_FILE);
@@ -226,6 +258,13 @@ public class FileManager {
         return skipped;
     }
 
+    /**
+     * This reads the orders file and then the order items file into the manager, and skips any damaged lines.
+     *
+     * @param orders the manager to fill
+     * @return how many lines were skipped
+     * @throws IOException if a file exists but cannot be read
+     */
     private int loadOrders(OrderManager orders) throws IOException {
         int skipped = 0;
         File file = new File(folder, ORDER_FILE);
@@ -256,7 +295,7 @@ public class FileManager {
         return skipped;
     }
 
-    /** Reads orderitems.txt and attaches each line to the order it belongs to. */
+    /** This reads orderitems.txt and attaches each line to the order it belongs to. */
     private int loadOrderItems(OrderManager orders) throws IOException {
         int skipped = 0;
         File file = new File(folder, ORDER_ITEM_FILE);

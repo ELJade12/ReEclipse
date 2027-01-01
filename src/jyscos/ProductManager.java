@@ -3,8 +3,8 @@ package jyscos;
 import java.util.ArrayList;
 
 /**
- * Stores the list of products. This class does no printing or reading from the
- * console, so it can be reused by the GUI and tested on its own.
+ * This class stores the list of products. It does no printing or reading from the
+ * console, so the GUI can reuse it and it can be tested on its own.
  *
  * Student number: 21327332
  */
@@ -14,7 +14,7 @@ public class ProductManager {
     private int nextId = 1;
 
     /**
-     * Gives the id the next new product should use.
+     * This gives the id that the next new product should use.
      *
      * @return the next free id
      */
@@ -23,7 +23,7 @@ public class ProductManager {
     }
 
     /**
-     * Adds a product. The next free id is kept ahead of every id used,
+     * This adds a product. The next free id is always kept ahead of every id used,
      * which also keeps things correct when products are loaded from a file.
      *
      * @param product the product to add
@@ -40,7 +40,7 @@ public class ProductManager {
     }
 
     /**
-     * Finds a product by its id.
+     * This finds a product by its id.
      *
      * @param id the id to look for
      * @return the matching product, or null if there is none
@@ -55,8 +55,8 @@ public class ProductManager {
     }
 
     /**
-     * Replaces the product that has the same id as the given one (used when a
-     * product is edited in the GUI).
+     * This replaces the product that has the same id as the one given. It is used when a
+     * product is edited in the GUI.
      *
      * @param updated the new version of the product
      * @return true if a product was replaced, false if no product has that id
@@ -72,7 +72,7 @@ public class ProductManager {
     }
 
     /**
-     * Deletes the product with the given id.
+     * This deletes the product with the given id.
      *
      * @param id the id of the product to delete
      * @return true if a product was deleted, false if the id was not found
@@ -92,7 +92,7 @@ public class ProductManager {
     }
 
     /**
-     * Gets every product of one type.
+     * This gets every product of one type.
      *
      * @param type the type name, e.g. Product.FRESH
      * @return a new list of the matching products
@@ -108,7 +108,7 @@ public class ProductManager {
     }
 
     /**
-     * Takes items out of stock, for example when they are added to an order.
+     * This takes items out of stock, for example when they are added to an order.
      *
      * @param productId the id of the product
      * @param amount    how many to take (must be above 0 and no more than is in stock)
@@ -125,7 +125,7 @@ public class ProductManager {
     }
 
     /**
-     * Puts items back into stock, for example when an order is cancelled.
+     * This puts items back into stock, for example when an order is cancelled.
      *
      * @param productId the id of the product
      * @param amount    how many to put back (must be above 0)

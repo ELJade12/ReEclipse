@@ -1,7 +1,7 @@
 package jyscos;
 
 /**
- * A frozen food product, such as peas or ice cream. It has a storage temperature.
+ * This is a frozen food product, such as peas or ice cream. It has a storage temperature.
  *
  * Student number: 21327332
  */
@@ -10,7 +10,7 @@ public class FrozenProduct extends Product {
     private double storageTemperature;
 
     /**
-     * Creates a frozen product.
+     * This creates a frozen product.
      *
      * @param id                 unique id
      * @param name               product name
@@ -24,11 +24,13 @@ public class FrozenProduct extends Product {
         setStorageTemperature(storageTemperature);
     }
 
+    /** @return the type name for a frozen product */
     @Override
     public String getType() {
         return Product.FROZEN;
     }
 
+    /** @return the storage temperature as text */
     @Override
     public String getExtraDetail() {
         return String.valueOf(storageTemperature);
@@ -40,7 +42,7 @@ public class FrozenProduct extends Product {
     }
 
     /**
-     * Sets the storage temperature.
+     * This sets the storage temperature.
      *
      * @param storageTemperature the new temperature in Celsius (between -50 and 0)
      * @throws IllegalArgumentException if the temperature is not a freezing temperature
@@ -52,6 +54,7 @@ public class FrozenProduct extends Product {
         this.storageTemperature = storageTemperature;
     }
 
+    /** @return the normal product text with the storage temperature on the end */
     @Override
     public String toString() {
         return super.toString() + " | Store at: " + storageTemperature + " C";

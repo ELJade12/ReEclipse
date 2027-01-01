@@ -1,8 +1,8 @@
 package jyscos;
 
 /**
- * Stores the details of one Jyscos customer.
- * Fields are private and only changed through setters that check the new value.
+ * This class stores the details of one Jyscos customer.
+ * The fields are private, and they can only be changed through setters that check the new value.
  *
  * Student number: 21327332
  */
@@ -14,7 +14,7 @@ public class Customer {
     private String phone;
 
     /**
-     * Creates a new customer.
+     * This creates a new customer.
      *
      * @param id    unique id for the customer
      * @param name  customer name (must not be empty)
@@ -50,7 +50,7 @@ public class Customer {
     }
 
     /**
-     * Sets the name.
+     * This sets the name.
      *
      * @param name the new name (must not be null or blank)
      * @throws IllegalArgumentException if the name is empty
@@ -63,7 +63,7 @@ public class Customer {
     }
 
     /**
-     * Sets the email address.
+     * This sets the email address.
      *
      * @param email the new email address
      * @throws IllegalArgumentException if it does not look like an email
@@ -76,7 +76,7 @@ public class Customer {
     }
 
     /**
-     * Sets the phone number.
+     * This sets the phone number.
      *
      * @param phone the new phone number
      * @throws IllegalArgumentException if it is not 7 to 15 digits
@@ -88,7 +88,7 @@ public class Customer {
         this.phone = phone;
     }
 
-    /** @return a readable one-line description of the customer */
+    /** @return a one-line description of the customer that is easy to read */
     @Override
     public String toString() {
         return "ID: " + id + " | " + name + " | Email: " + email + " | Phone: " + phone;

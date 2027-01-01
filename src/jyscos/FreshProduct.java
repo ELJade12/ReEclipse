@@ -1,7 +1,7 @@
 package jyscos;
 
 /**
- * A fresh food product, such as bread, fruit or dairy. It has an expiry date.
+ * This is a fresh food product, such as bread, fruit or dairy. It has an expiry date.
  *
  * Student number: 21327332
  */
@@ -10,7 +10,7 @@ public class FreshProduct extends Product {
     private String expiryDate;
 
     /**
-     * Creates a fresh product.
+     * This creates a fresh product.
      *
      * @param id         unique id
      * @param name       product name
@@ -24,11 +24,13 @@ public class FreshProduct extends Product {
         setExpiryDate(expiryDate);
     }
 
+    /** @return the type name for a fresh product */
     @Override
     public String getType() {
         return Product.FRESH;
     }
 
+    /** @return the expiry date */
     @Override
     public String getExtraDetail() {
         return expiryDate;
@@ -40,7 +42,7 @@ public class FreshProduct extends Product {
     }
 
     /**
-     * Sets the expiry date.
+     * This sets the expiry date.
      *
      * @param expiryDate the new date as dd/mm/yyyy
      * @throws IllegalArgumentException if the date is not valid
@@ -52,6 +54,7 @@ public class FreshProduct extends Product {
         this.expiryDate = expiryDate;
     }
 
+    /** @return the normal product text with the expiry date on the end */
     @Override
     public String toString() {
         return super.toString() + " | Expires: " + expiryDate;

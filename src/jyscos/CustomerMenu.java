@@ -3,8 +3,8 @@ package jyscos;
 import java.util.Scanner;
 
 /**
- * The console screens for customers: add, view all, view one, edit and delete.
- * It asks the user for input and passes the work to the CustomerManager.
+ * These are the console screens for customers: add, view all, view one, edit and delete.
+ * It asks the user for input and passes the work on to the CustomerManager.
  *
  * Student number: 21327332
  */
@@ -21,7 +21,7 @@ public class CustomerMenu {
     private CustomerManager manager;
 
     /**
-     * Creates the customer menu.
+     * This creates the customer menu.
      *
      * @param scanner the shared scanner for console input
      * @param manager the customer store
@@ -31,7 +31,7 @@ public class CustomerMenu {
         this.manager = manager;
     }
 
-    /** Task 8: shows the customer menu and loops until the user goes back. */
+    /** Task 8: shows the customer menu and keeps looping until the user goes back. */
     public void run() {
         boolean running = true;
         while (running) {
@@ -71,8 +71,8 @@ public class CustomerMenu {
     }
 
     /**
-     * Asks the user for an id and returns the matching customer.
-     * Prints a message and returns null if there is no match.
+     * This asks the user for an id and gives back the matching customer.
+     * It prints a message and gives back null if there is no match.
      */
     private Customer askForCustomer() {
         if (manager.isEmpty()) {
@@ -112,7 +112,7 @@ public class CustomerMenu {
         }
     }
 
-    /** Task 8c: shows one customer chosen by id. */
+    /** Task 8c: shows one customer, chosen by id. */
     private void viewCustomer() {
         System.out.println("--- View a customer ---");
         Customer customer = askForCustomer();

@@ -20,10 +20,10 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 
 /**
- * The form used to make a new order or change an existing one. The user picks a
+ * This is the form used to make a new order or change an existing one. The user picks a
  * customer, then adds product lines one at a time. The form checks each line
- * against the stock that is available, but it does not change any stock itself:
- * that is done by {@link OrderService} once the order is placed.
+ * against the stock that is available, but it does not change any stock itself.
+ * That is done by {@link OrderService} once the order is placed.
  *
  * Student number: 21327332
  */
@@ -47,7 +47,7 @@ public class OrderForm extends JPanel implements ActionListener {
     private JLabel totalLabel;
 
     /**
-     * Creates the form.
+     * This creates the form.
      *
      * @param customerManager where the customers to choose from are kept
      * @param productManager  where the products to choose from are kept
@@ -114,6 +114,13 @@ public class OrderForm extends JPanel implements ActionListener {
         showBasket();
     }
 
+    /**
+     * This makes a button that tells this form when it is clicked.
+     *
+     * @param text the words on the button
+     * @param command the command name used to tell the buttons apart
+     * @return the new button
+     */
     private JButton makeButton(String text, String command) {
         JButton button = new JButton(text);
         button.setActionCommand(command);
@@ -121,7 +128,7 @@ public class OrderForm extends JPanel implements ActionListener {
         return button;
     }
 
-    /** Redraws the list of lines and the total. */
+    /** This redraws the list of lines and the total. */
     private void showBasket() {
         basketModel.clear();
         double total = 0;
@@ -132,7 +139,7 @@ public class OrderForm extends JPanel implements ActionListener {
         totalLabel.setText(String.format("Total: GBP %.2f", total));
     }
 
-    /** @return the quantity of a product already in the basket */
+    /** @return the quantity of a product that is already in the basket */
     private int basketQuantity(int productId) {
         for (OrderItem item : basket) {
             if (item.getProductId() == productId) {
@@ -154,6 +161,7 @@ public class OrderForm extends JPanel implements ActionListener {
         return available - basketQuantity(product.getId());
     }
 
+    /** This handles the Add line and Remove line buttons. */
     @Override
     public void actionPerformed(ActionEvent ae) {
         if (ae.getActionCommand().equals(ADD_LINE)) {
@@ -169,6 +177,7 @@ public class OrderForm extends JPanel implements ActionListener {
         }
     }
 
+    /** This checks the chosen product and quantity and adds them to the basket, or shows a warning. */
     private void addLine() {
         int productIndex = productBox.getSelectedIndex();
         if (productIndex < 0) {
@@ -206,6 +215,11 @@ public class OrderForm extends JPanel implements ActionListener {
         showBasket();
     }
 
+    /**
+     * This shows a warning pop-up.
+     *
+     * @param message the text to show
+     */
     private void warn(String message) {
         JOptionPane.showMessageDialog(this, message, "Please check", JOptionPane.WARNING_MESSAGE);
     }
@@ -225,7 +239,7 @@ public class OrderForm extends JPanel implements ActionListener {
     }
 
     /**
-     * Shows the form in a pop-up and keeps asking until the order has at least one
+     * This shows the form in a pop-up and keeps asking until the order has at least one
      * product or the user cancels.
      *
      * @param parent          the component the pop-up appears over

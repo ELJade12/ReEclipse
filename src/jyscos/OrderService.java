@@ -5,9 +5,9 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
 /**
- * The rules for placing, changing and deleting orders while keeping product
+ * This class has the rules for placing, changing and deleting orders while keeping the product
  * stock correct. Placing an order takes stock out, and changing or deleting an
- * order puts it back. This class does no printing or window work, so the GUI
+ * order puts it back. It does no printing or window work, so the GUI
  * can use it and it can be tested on its own.
  *
  * Student number: 21327332
@@ -18,7 +18,7 @@ public class OrderService {
     private ProductManager products;
 
     /**
-     * Creates the service.
+     * This creates the service.
      *
      * @param orders   where the orders are stored
      * @param products where the products (and their stock) are stored
@@ -34,8 +34,8 @@ public class OrderService {
     }
 
     /**
-     * Places a new order: checks there is enough stock for every line, stores
-     * the order and takes the stock out. Nothing changes if a check fails.
+     * This places a new order. It checks there is enough stock for every line, stores
+     * the order and then takes the stock out. Nothing changes if a check fails.
      *
      * @param order the order to place (it must already hold its product lines)
      * @throws IllegalArgumentException if the order has no lines, a product is
@@ -51,7 +51,7 @@ public class OrderService {
     }
 
     /**
-     * Changes an existing order. The old lines are put back into stock, then the
+     * This changes an existing order. The old lines are put back into stock, then the
      * new lines are taken out. Nothing changes if a check fails.
      *
      * @param order        the order to change
@@ -75,7 +75,7 @@ public class OrderService {
     }
 
     /**
-     * Deletes an order and puts all of its stock back.
+     * This deletes an order and puts all of its stock back.
      *
      * @param id the id of the order to delete
      * @return true if the order was deleted, false if there was no such order
@@ -92,7 +92,7 @@ public class OrderService {
     }
 
     /**
-     * Checks that the lines can be supplied. When an existing order is being
+     * This checks that the lines can be supplied. When an existing order is being
      * changed, the stock it already holds counts as available again.
      */
     private void checkItems(ArrayList<OrderItem> items, Order existing) {
@@ -115,7 +115,7 @@ public class OrderService {
             }
             Product product = products.findById(item.getProductId());
             if (product == null) {
-                // A product deleted after the order was made can stay on the order, but not grow.
+                // If a product was deleted after the order was made, it can stay on the order but the amount can't go up.
                 if (needed > oldQuantity) {
                     throw new IllegalArgumentException("Product " + item.getProductName()
                             + " (ID " + item.getProductId() + ") no longer exists.");

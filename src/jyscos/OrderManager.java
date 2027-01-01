@@ -3,8 +3,8 @@ package jyscos;
 import java.util.ArrayList;
 
 /**
- * Stores the list of orders. This class does no printing or reading from the
- * console, so it can be reused by the GUI and tested on its own.
+ * This class stores the list of orders. It does no printing or reading from the
+ * console, so the GUI can reuse it and it can be tested on its own.
  *
  * Student number: 21327332
  */
@@ -14,7 +14,7 @@ public class OrderManager {
     private int nextId = 1;
 
     /**
-     * Gives the id the next new order should use.
+     * This gives the id that the next new order should use.
      *
      * @return the next free id
      */
@@ -23,7 +23,7 @@ public class OrderManager {
     }
 
     /**
-     * Adds an order. The next free id is kept ahead of every id used,
+     * This adds an order. The next free id is always kept ahead of every id used,
      * which also keeps things correct when orders are loaded from a file.
      *
      * @param order the order to add
@@ -40,7 +40,7 @@ public class OrderManager {
     }
 
     /**
-     * Finds an order by id.
+     * This finds an order by id.
      *
      * @param id the id to look for
      * @return the matching order, or null if there is none
@@ -55,7 +55,7 @@ public class OrderManager {
     }
 
     /**
-     * Deletes the order with the given id.
+     * This deletes the order with the given id.
      *
      * @param id the id of the order to delete
      * @return true if an order was deleted, false if the id was not found

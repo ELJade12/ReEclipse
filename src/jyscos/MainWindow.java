@@ -16,7 +16,7 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
 /**
- * Task 13: the main window of the Jyscos Stock Control System. It has a File
+ * Task 13: this is the main window of the Jyscos Stock Control System. It has a File
  * menu (Save and Exit), a Help menu and one tab each for products, customers and
  * orders. The data is saved automatically when the window is closed.
  *
@@ -41,7 +41,7 @@ public class MainWindow extends JFrame implements ActionListener {
     private JTabbedPane tabs;
 
     /**
-     * Builds and shows the window.
+     * This builds and shows the window.
      *
      * @param productManager  where the products are kept
      * @param customerManager where the customers are kept
@@ -66,7 +66,7 @@ public class MainWindow extends JFrame implements ActionListener {
         tabs.addTab("Products", productPanel);
         tabs.addTab("Customers", customerPanel);
         tabs.addTab("Orders", orderPanel);
-        // Orders change stock, so the tables are redrawn each time a tab is opened.
+        // Orders change the stock, so the tables get redrawn every time a tab is opened.
         tabs.addChangeListener(new ChangeListener() {
             public void stateChanged(ChangeEvent e) {
                 refreshAll();
@@ -87,6 +87,7 @@ public class MainWindow extends JFrame implements ActionListener {
         setVisible(true);
     }
 
+    /** @return the menu bar with the File and Help menus */
     private JMenuBar makeMenuBar() {
         JMenuBar menuBar = new JMenuBar();
 
@@ -101,6 +102,13 @@ public class MainWindow extends JFrame implements ActionListener {
         return menuBar;
     }
 
+    /**
+     * This makes a menu item that tells this window when it is clicked.
+     *
+     * @param text the words on the menu item
+     * @param command the command name used to tell the items apart
+     * @return the new menu item
+     */
     private JMenuItem makeItem(String text, String command) {
         JMenuItem item = new JMenuItem(text);
         item.setActionCommand(command);
@@ -108,7 +116,7 @@ public class MainWindow extends JFrame implements ActionListener {
         return item;
     }
 
-    /** Redraws all three tables from the current data. */
+    /** This redraws all three tables from the current data. */
     private void refreshAll() {
         productPanel.refresh();
         customerPanel.refresh();
@@ -116,7 +124,7 @@ public class MainWindow extends JFrame implements ActionListener {
     }
 
     /**
-     * Saves everything to the data files.
+     * This saves everything to the data files.
      *
      * @return true if the save worked
      */
@@ -131,7 +139,7 @@ public class MainWindow extends JFrame implements ActionListener {
         }
     }
 
-    /** Saves, then closes the window. If saving fails the user can choose to stay. */
+    /** This saves and then closes the window. If saving fails the user can choose to stay. */
     private void exitProgram() {
         boolean saved = saveData();
         if (!saved) {
@@ -145,6 +153,7 @@ public class MainWindow extends JFrame implements ActionListener {
         System.exit(0);
     }
 
+    /** This handles the Save, Save and exit and About menu items. */
     @Override
     public void actionPerformed(ActionEvent ae) {
         String command = ae.getActionCommand();

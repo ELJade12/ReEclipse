@@ -13,7 +13,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 /**
- * The form used to add a new product or edit an existing one. The label of the
+ * This is the form used to add a new product or edit an existing one. The label of the
  * last field changes to match the chosen product type. When editing, the type
  * cannot be changed.
  *
@@ -33,7 +33,7 @@ public class ProductForm extends JPanel implements ActionListener {
     private JLabel extraLabel;
 
     /**
-     * Creates the form.
+     * This creates the form.
      *
      * @param existing the product to edit, or null to add a new one
      */
@@ -71,6 +71,7 @@ public class ProductForm extends JPanel implements ActionListener {
         add(extraField);
     }
 
+    /** This changes the label of the extra field to match the chosen product type. */
     private void updateExtraLabel() {
         String type = (String) typeBox.getSelectedItem();
         if (type.equals(Product.FRESH)) {
@@ -82,13 +83,14 @@ public class ProductForm extends JPanel implements ActionListener {
         }
     }
 
+    /** This updates the extra label when a different type is chosen. */
     @Override
     public void actionPerformed(ActionEvent ae) {
         updateExtraLabel();
     }
 
     /**
-     * Builds a product from what is typed in the form.
+     * This builds a product from what is typed in the form.
      *
      * @param id the id the product should have
      * @return the new product
@@ -109,6 +111,14 @@ public class ProductForm extends JPanel implements ActionListener {
         return new DrinkProduct(id, name, price, quantity, toInt(extra, "Volume"));
     }
 
+    /**
+     * This turns typed text into a number.
+     *
+     * @param text the text typed by the user
+     * @param fieldName the name of the field, used in the error message
+     * @return the number
+     * @throws IllegalArgumentException if the text is not a real number
+     */
     private static double toDouble(String text, String fieldName) {
         try {
             double value = Double.parseDouble(text.trim());
@@ -121,6 +131,14 @@ public class ProductForm extends JPanel implements ActionListener {
         }
     }
 
+    /**
+     * This turns typed text into a whole number.
+     *
+     * @param text the text typed by the user
+     * @param fieldName the name of the field, used in the error message
+     * @return the whole number
+     * @throws IllegalArgumentException if the text is not a whole number
+     */
     private static int toInt(String text, String fieldName) {
         try {
             return Integer.parseInt(text.trim());
@@ -130,7 +148,7 @@ public class ProductForm extends JPanel implements ActionListener {
     }
 
     /**
-     * Shows the form in a pop-up and keeps asking until the details are valid or
+     * This shows the form in a pop-up and keeps asking until the details are valid or
      * the user cancels.
      *
      * @param parent   the component the pop-up appears over

@@ -5,7 +5,7 @@ import javax.swing.JComboBox;
 import javax.swing.JLabel;
 
 /**
- * The Products tab: a table of products with search, a type filter, a low-stock
+ * This is the Products tab. It has a table of products with search, a type filter, a low-stock
  * filter, add, edit and delete.
  *
  * Student number: 21327332
@@ -24,7 +24,7 @@ public class ProductPanel extends ListPanel {
     private JCheckBox lowStockBox;
 
     /**
-     * Creates the tab.
+     * This creates the tab.
      *
      * @param productManager where the products are kept
      */
@@ -33,7 +33,7 @@ public class ProductPanel extends ListPanel {
                 "product", false);
         this.productManager = productManager;
 
-        // Extra filters, placed next to the search box. The "search" command redraws the table.
+        // These are the extra filters, placed next to the search box. The "search" command redraws the table.
         typeFilter = new JComboBox<String>(new String[] { ALL_TYPES, Product.FRESH, Product.FROZEN, Product.DRINK });
         typeFilter.setActionCommand(searchCommand());
         typeFilter.addActionListener(this);
@@ -46,6 +46,7 @@ public class ProductPanel extends ListPanel {
         refresh();
     }
 
+    /** This fills the table with the products that match the search text and both filters. */
     @Override
     protected void fillTable(String searchText) {
         String type = (String) typeFilter.getSelectedItem();
@@ -63,12 +64,14 @@ public class ProductPanel extends ListPanel {
         }
     }
 
+    /** This puts the type filter back to all types and clears the low stock tick box. */
     @Override
     protected void resetFilters() {
         typeFilter.setSelectedItem(ALL_TYPES);
         lowStockBox.setSelected(false);
     }
 
+    /** This asks for the details of a new product and adds it to the list. */
     @Override
     protected void addRecord() {
         Product product = ProductForm.ask(this, null, productManager.getNextId());
@@ -81,6 +84,7 @@ public class ProductPanel extends ListPanel {
         }
     }
 
+    /** This asks for new details for the chosen product and replaces it. */
     @Override
     protected void editRecord(int id) {
         Product existing = productManager.findById(id);
@@ -94,6 +98,7 @@ public class ProductPanel extends ListPanel {
         }
     }
 
+    /** This deletes the chosen product after the user confirms. */
     @Override
     protected void deleteRecord(int id) {
         Product existing = productManager.findById(id);

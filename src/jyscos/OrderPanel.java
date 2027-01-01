@@ -3,8 +3,8 @@ package jyscos;
 import javax.swing.JOptionPane;
 
 /**
- * The Orders tab: a table of orders with search, add, edit, delete and a way to
- * see the full details of one order. Stock changes are handled by
+ * This is the Orders tab. It has a table of orders with search, add, edit, delete and a way to
+ * see the full details of one order. The stock changes are handled by
  * {@link OrderService}.
  *
  * Student number: 21327332
@@ -20,7 +20,7 @@ public class OrderPanel extends ListPanel {
     private OrderService orderService;
 
     /**
-     * Creates the tab.
+     * This creates the tab.
      *
      * @param orderManager    where the orders are kept
      * @param productManager  where the products are kept
@@ -36,6 +36,7 @@ public class OrderPanel extends ListPanel {
         refresh();
     }
 
+    /** This fills the table with the orders whose customer name or date matches the search text. */
     @Override
     protected void fillTable(String searchText) {
         for (Order o : orderManager.getAllOrders()) {
@@ -46,6 +47,7 @@ public class OrderPanel extends ListPanel {
         }
     }
 
+    /** This asks for a new order and places it, which takes the stock out. */
     @Override
     protected void addRecord() {
         if (customerManager.isEmpty() || productManager.isEmpty()) {
@@ -69,6 +71,7 @@ public class OrderPanel extends ListPanel {
         }
     }
 
+    /** This asks for changes to the chosen order and updates it, and the stock is adjusted. */
     @Override
     protected void editRecord(int id) {
         Order order = orderManager.findById(id);
@@ -85,7 +88,7 @@ public class OrderPanel extends ListPanel {
             return;
         }
         Customer customer = form.getSelectedCustomer();
-        // Keep the name that was on the order unless a different customer was chosen.
+        // This keeps the name that was on the order, unless a different customer was chosen.
         String name = customer.getName();
         if (customer.getId() == order.getCustomerId()) {
             name = order.getCustomerName();
@@ -97,6 +100,7 @@ public class OrderPanel extends ListPanel {
         }
     }
 
+    /** This deletes the chosen order after the user confirms, and puts its stock back. */
     @Override
     protected void deleteRecord(int id) {
         if (confirm("Delete order " + id + "? The stock will be put back.")) {
@@ -104,6 +108,7 @@ public class OrderPanel extends ListPanel {
         }
     }
 
+    /** This shows the full details of the chosen order in a pop-up. */
     @Override
     protected void viewRecord(int id) {
         Order order = orderManager.findById(id);

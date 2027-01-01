@@ -1,7 +1,7 @@
 package jyscos;
 
 /**
- * The Customers tab: a table of customers with search, add, edit and delete.
+ * This is the Customers tab. It has a table of customers with search, add, edit and delete.
  *
  * Student number: 21327332
  */
@@ -13,7 +13,7 @@ public class CustomerPanel extends ListPanel {
     private CustomerManager customerManager;
 
     /**
-     * Creates the tab.
+     * This creates the tab.
      *
      * @param customerManager where the customers are kept
      */
@@ -23,6 +23,7 @@ public class CustomerPanel extends ListPanel {
         refresh();
     }
 
+    /** This fills the table with the customers whose name or email matches the search text. */
     @Override
     protected void fillTable(String searchText) {
         for (Customer c : customerManager.getAllCustomers()) {
@@ -32,6 +33,7 @@ public class CustomerPanel extends ListPanel {
         }
     }
 
+    /** This asks for the details of a new customer and adds it to the list. */
     @Override
     protected void addRecord() {
         Customer customer = CustomerForm.ask(this, null, customerManager.getNextId());
@@ -44,6 +46,7 @@ public class CustomerPanel extends ListPanel {
         }
     }
 
+    /** This asks for new details for the chosen customer and updates it. */
     @Override
     protected void editRecord(int id) {
         Customer existing = customerManager.findById(id);
@@ -51,7 +54,7 @@ public class CustomerPanel extends ListPanel {
             showError("That customer no longer exists.");
             return;
         }
-        // The form has already checked the new details by building a whole new customer.
+        // The form has already checked the new details, because it builds a whole new customer first.
         Customer updated = CustomerForm.ask(this, existing, id);
         if (updated != null) {
             existing.setName(updated.getName());
@@ -60,6 +63,7 @@ public class CustomerPanel extends ListPanel {
         }
     }
 
+    /** This deletes the chosen customer after the user confirms. */
     @Override
     protected void deleteRecord(int id) {
         Customer existing = customerManager.findById(id);

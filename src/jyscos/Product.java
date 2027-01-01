@@ -1,16 +1,18 @@
 package jyscos;
 
 /**
- * The parent class for everything Jyscos sells. It stores the details every
+ * This is the parent class for everything Jyscos sells. It stores the details that every
  * product has. Each kind of product (Fresh, Frozen, Drink) extends this class
  * and adds its own extra detail.
- * Fields are private and only changed through setters that check the new value.
+ * The fields are private, and they can only be changed through setters that check the new value.
  *
  * Student number: 21327332
  */
 public abstract class Product {
 
-    /** The names of the product types, shared so they are spelt the same everywhere. */
+    /**
+     * These are the names of the product types. They are kept here so they are spelt the same everywhere.
+     */
     public static final String FRESH = "Fresh";
     public static final String FROZEN = "Frozen";
     public static final String DRINK = "Drink";
@@ -21,7 +23,7 @@ public abstract class Product {
     private int quantity;
 
     /**
-     * Creates a new product.
+     * This creates a new product.
      *
      * @param id       unique id for the product
      * @param name     product name (must not be empty)
@@ -37,15 +39,15 @@ public abstract class Product {
     }
 
     /**
-     * Each subclass says which type of product it is.
+     * Each subclass uses this to say which type of product it is.
      *
      * @return the type name, e.g. "Fresh"
      */
     public abstract String getType();
 
     /**
-     * Each subclass gives its own extra detail as text (the expiry date,
-     * temperature or volume). This is used when saving to a file, so the file
+     * Each subclass uses this to give its own extra detail as text (the expiry date,
+     * temperature or volume). It is used when saving to a file, so the file
      * code does not need to know which kind of product it has.
      *
      * @return the extra detail as text
@@ -73,7 +75,7 @@ public abstract class Product {
     }
 
     /**
-     * Sets the name.
+     * This sets the name.
      *
      * @param name the new name (must not be null or blank)
      * @throws IllegalArgumentException if the name is empty
@@ -86,7 +88,7 @@ public abstract class Product {
     }
 
     /**
-     * Sets the price.
+     * This sets the price.
      *
      * @param price the new price (must not be negative)
      * @throws IllegalArgumentException if the price is negative
@@ -99,7 +101,7 @@ public abstract class Product {
     }
 
     /**
-     * Sets the quantity in stock.
+     * This sets the quantity in stock.
      *
      * @param quantity the new quantity (must not be negative)
      * @throws IllegalArgumentException if the quantity is negative
@@ -111,7 +113,7 @@ public abstract class Product {
         this.quantity = quantity;
     }
 
-    /** @return a readable one-line description of the product */
+    /** @return a one-line description of the product that is easy to read */
     @Override
     public String toString() {
         return String.format("ID: %d | %s | %s | Price: GBP %.2f | In stock: %d",

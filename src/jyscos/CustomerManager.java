@@ -3,8 +3,8 @@ package jyscos;
 import java.util.ArrayList;
 
 /**
- * Stores the list of customers. This class does no printing or reading from the
- * console, so it can be reused by the GUI and tested on its own.
+ * This class stores the list of customers. It does no printing or reading from the
+ * console, so the GUI can reuse it and it can be tested on its own.
  *
  * Student number: 21327332
  */
@@ -14,7 +14,7 @@ public class CustomerManager {
     private int nextId = 1;
 
     /**
-     * Gives the id the next new customer should use.
+     * This gives the id that the next new customer should use.
      *
      * @return the next free id
      */
@@ -23,7 +23,7 @@ public class CustomerManager {
     }
 
     /**
-     * Adds a customer. The next free id is kept ahead of every id used,
+     * This adds a customer. The next free id is always kept ahead of every id used,
      * which also keeps things correct when customers are loaded from a file.
      *
      * @param customer the customer to add
@@ -40,7 +40,7 @@ public class CustomerManager {
     }
 
     /**
-     * Finds a customer by id.
+     * This finds a customer by id.
      *
      * @param id the id to look for
      * @return the matching customer, or null if there is none
@@ -55,7 +55,7 @@ public class CustomerManager {
     }
 
     /**
-     * Deletes the customer with the given id.
+     * This deletes the customer with the given id.
      *
      * @param id the id of the customer to delete
      * @return true if a customer was deleted, false if the id was not found

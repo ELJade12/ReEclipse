@@ -4,14 +4,14 @@ import java.io.IOException;
 import java.util.Scanner;
 
 /**
- * Entry point for the Jyscos Remote Stock Control System.
- * Handles the welcome message, the main menu and the menu loop.
+ * This is the Entry point for the Jyscos Remote Stock Control System.
+ * It handles the welcome message, the main menu and the menu loop.
  *
  * Student number: 21327332
  */
 public class Main {
 
-    /** Menu option numbers, named so the code reads clearly. */
+    /** These are the menu option numbers. They have names so the code is easy to read. */
     private static final int ADD_PRODUCT = 1;
     private static final int VIEW_PRODUCT = 2;
     private static final int EDIT_PRODUCT = 3;
@@ -22,7 +22,7 @@ public class Main {
     private static final int SAVE = 8;
     private static final int EXIT = 9;
 
-    /** The folder the data files are kept in. */
+    /** This is the folder where the data files are kept. */
     private static final String DATA_FOLDER = "data";
 
     /** Task 1: prints the welcome message. */
@@ -32,7 +32,7 @@ public class Main {
         System.out.println("=======================================");
     }
 
-    /** Task 2 (and 6, 8, 10): prints the structured menu. */
+    /** Task 2 (and 6, 8, 10): prints the menu. */
     private static void printMenu() {
         System.out.println();
         System.out.println("--- Main Menu ---");
@@ -78,7 +78,7 @@ public class Main {
         }
     }
 
-    /** Tasks 3, 5, 6, 8, 10, 11 and 12: the menu loop, connected to the menus and the data files. */
+    /** Tasks 3, 5, 6, 8, 10, 11 and 12: this is the menu loop. It connects the menus to the data files. */
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         ProductManager productManager = new ProductManager();

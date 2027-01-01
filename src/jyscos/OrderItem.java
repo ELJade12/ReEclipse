@@ -1,10 +1,10 @@
 package jyscos;
 
 /**
- * One line of an order: which product was bought, how many, and the price per
+ * This is one line of an order. It says which product was bought, how many, and the price for each
  * item at the time of the order. The product name and price are copied into the
- * line, so an old order still shows what was really sold even if the product is
- * later edited or deleted.
+ * line. This means an old order still shows what was really sold, even if the product is
+ * edited or deleted later.
  *
  * Student number: 21327332
  */
@@ -16,7 +16,7 @@ public class OrderItem {
     private int quantity;
 
     /**
-     * Creates an order line.
+     * This creates an order line.
      *
      * @param productId   the id of the product bought
      * @param productName the product's name at the time of the order (must not be empty)
@@ -58,7 +58,7 @@ public class OrderItem {
     }
 
     /**
-     * Sets how many were bought.
+     * This sets how many were bought.
      *
      * @param quantity the new quantity (must be above 0)
      * @throws IllegalArgumentException if the quantity is not above 0
@@ -70,12 +70,12 @@ public class OrderItem {
         this.quantity = quantity;
     }
 
-    /** @return the cost of this line: price per item times quantity */
+    /** @return the cost of this line, which is the price of one item times the quantity */
     public double getTotal() {
         return unitPrice * quantity;
     }
 
-    /** @return a readable one-line description of this line */
+    /** @return a one-line description of this line that is easy to read */
     @Override
     public String toString() {
         return String.format("Product ID %d | %s | %d x GBP %.2f = GBP %.2f",

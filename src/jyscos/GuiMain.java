@@ -7,7 +7,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
 /**
- * Tasks 13 and 14: the entry point for the graphical version. Run this class to
+ * Tasks 13 and 14: this is the entry point for the graphical version. Run this class to
  * log in and open the window. It reads and saves the same data files as the console version in
  * {@link Main}.
  *
@@ -15,14 +15,14 @@ import javax.swing.UIManager;
  */
 public class GuiMain {
 
-    /** The folder the data files are kept in (same as the console version). */
+    /** This is the folder where the data files are kept (it is the same as the console version). */
     private static final String DATA_FOLDER = "data";
 
-    /** How many times the user may get the password wrong before the program closes. */
+    /** This is how many times the user may get the password wrong before the program closes. */
     private static final int MAX_ATTEMPTS = 3;
 
     /**
-     * Loads the saved data and opens the main window.
+     * This loads the saved data and opens the main window.
      *
      * @param args not used
      */
@@ -34,11 +34,12 @@ public class GuiMain {
         });
     }
 
+    /** This sets the look of the windows, then shows the main window. */
     private static void startWindow() {
         try {
             UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
         } catch (Exception e) {
-            // If the system look cannot be used, the default Swing look is fine.
+            // If the system look can't be used then the normal Swing look is fine to use.
         }
 
         String username = logIn();
@@ -68,9 +69,9 @@ public class GuiMain {
     }
 
     /**
-     * Task 14: the login step. The very first time, there are no accounts, so
-     * the user is asked to create one. After that they must log in, with a
-     * limited number of attempts.
+     * Task 14: this is the login step. The very first time there are no accounts, so
+     * the user is asked to create one. After that they must log in, and they only get
+     * a limited number of attempts.
      *
      * @return the username that logged in, or null if the user cancelled or ran
      *         out of attempts
@@ -109,7 +110,7 @@ public class GuiMain {
         return null;
     }
 
-    /** Asks for a username and password until a valid account is made or the user cancels. */
+    /** This asks for a username and password until a valid account is made or the user cancels. */
     private static String createFirstAccount(UserManager users) {
         JOptionPane.showMessageDialog(null,
                 "Welcome! There are no accounts yet, so please create one.",

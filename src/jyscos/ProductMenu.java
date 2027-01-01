@@ -4,8 +4,8 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 /**
- * The console screens for products: add, view, edit, delete and list types.
- * It asks the user for input and passes the work to the ProductManager.
+ * These are the console screens for products: add, view, edit, delete and list types.
+ * It asks the user for input and passes the work on to the ProductManager.
  *
  * Student number: 21327332
  */
@@ -15,7 +15,7 @@ public class ProductMenu {
     private ProductManager manager;
 
     /**
-     * Creates the product menu.
+     * This creates the product menu.
      *
      * @param scanner the shared scanner for console input
      * @param manager the product store
@@ -26,8 +26,8 @@ public class ProductMenu {
     }
 
     /**
-     * Asks the user for an id and returns the matching product.
-     * Prints a message and returns null if there is no match.
+     * This asks the user for an id and gives back the matching product.
+     * It prints a message and gives back null if there is no match.
      */
     private Product askForProduct() {
         if (manager.isEmpty()) {
@@ -80,7 +80,7 @@ public class ProductMenu {
     }
 
     /**
-     * Reads a storage temperature between -50 and 0.
+     * This reads a storage temperature between -50 and 0.
      *
      * @param prompt the text shown to the user
      * @return the temperature entered
@@ -95,7 +95,7 @@ public class ProductMenu {
         }
     }
 
-    /** Task 5b: shows one product chosen by id. */
+    /** Task 5b: shows one product, chosen by id. */
     public void viewProduct() {
         System.out.println("--- View a product ---");
         Product product = askForProduct();
@@ -148,7 +148,7 @@ public class ProductMenu {
     }
 
     /**
-     * Gives the name of the detail that is specific to this kind of product.
+     * This gives the name of the detail that only this kind of product has.
      *
      * @param product the product being edited
      * @return e.g. "expiry date"
@@ -164,7 +164,7 @@ public class ProductMenu {
     }
 
     /**
-     * Changes the detail that is specific to this kind of product.
+     * This changes the detail that only this kind of product has.
      *
      * @param product the product being edited
      */
@@ -197,7 +197,7 @@ public class ProductMenu {
         }
     }
 
-    /** Task 6: lists every product type, how many products each has, and those products. */
+    /** Task 6: lists every product type, how many products each one has, and those products. */
     public void listProductTypes() {
         System.out.println("--- Product types ---");
         String[] types = {Product.FRESH, Product.FROZEN, Product.DRINK};

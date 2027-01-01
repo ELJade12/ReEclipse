@@ -3,9 +3,9 @@ package jyscos;
 import java.util.ArrayList;
 
 /**
- * One order: made by one customer, on one date, for one or more products.
+ * This is one order. It is made by one customer, on one date, for one or more products.
  * The customer's name is copied into the order so it still reads correctly if
- * the customer is later edited or deleted.
+ * the customer is edited or deleted later.
  *
  * Student number: 21327332
  */
@@ -18,7 +18,7 @@ public class Order {
     private ArrayList<OrderItem> items = new ArrayList<OrderItem>();
 
     /**
-     * Creates an empty order. Add products with {@link #addItem(OrderItem)}.
+     * This creates an empty order. Products are added with {@link #addItem(OrderItem)}.
      *
      * @param id           unique id for the order
      * @param customerId   the id of the customer who made the order
@@ -56,7 +56,7 @@ public class Order {
     }
 
     /**
-     * Changes which customer the order belongs to.
+     * This changes which customer the order belongs to.
      *
      * @param customerId   the new customer's id
      * @param customerName the new customer's name (must not be empty)
@@ -71,7 +71,7 @@ public class Order {
     }
 
     /**
-     * Adds a product line. If the order already has a line for the same product,
+     * This adds a product line. If the order already has a line for the same product,
      * the quantity is added to that line instead of making a second one.
      *
      * @param item the line to add
@@ -86,7 +86,7 @@ public class Order {
     }
 
     /**
-     * Finds the line for a product.
+     * This finds the line for a product.
      *
      * @param productId the product's id
      * @return the matching line, or null if the order has none for that product
@@ -101,7 +101,7 @@ public class Order {
     }
 
     /**
-     * Removes the line for a product.
+     * This removes the line for a product.
      *
      * @param productId the product's id
      * @return the removed line, or null if the order had none for that product
@@ -128,14 +128,14 @@ public class Order {
         return total;
     }
 
-    /** @return a readable one-line summary of the order */
+    /** @return a one-line summary of the order that is easy to read */
     @Override
     public String toString() {
         return String.format("Order %d | %s | Customer: %s (ID %d) | %d product(s) | Total: GBP %.2f",
                 id, date, customerName, customerId, items.size(), getTotal());
     }
 
-    /** @return a readable multi-line description including every product line */
+    /** @return a description over several lines that includes every product line */
     public String getDetails() {
         String text = "Order " + id + " | Date: " + date + "\n"
                 + "Customer: " + customerName + " (ID " + customerId + ")\n";

@@ -3,7 +3,7 @@ package jyscos;
 import java.util.Scanner;
 
 /**
- * Reusable methods for reading and checking input from the console.
+ * This class has reusable methods for reading and checking input from the console.
  * Every read method keeps asking until the user gives a valid answer,
  * so bad input can never crash the program.
  *
@@ -11,16 +11,16 @@ import java.util.Scanner;
  */
 public class InputHelper {
 
-    /** Utility class: not meant to be instantiated. */
+    /** This is a utility class, so it is not meant to be made into an object. */
     private InputHelper() {
     }
 
     // ---------- Reading input ----------
 
     /**
-     * Reads a whole number.
+     * This reads a whole number.
      *
-     * @param scanner the scanner to read from
+     * @param scanner the scanner used to read what the user types
      * @param prompt  the text shown to the user
      * @return the number entered
      */
@@ -36,9 +36,9 @@ public class InputHelper {
     }
 
     /**
-     * Reads a whole number that is zero or more.
+     * This reads a whole number that is zero or more.
      *
-     * @param scanner the scanner to read from
+     * @param scanner the scanner used to read what the user types
      * @param prompt  the text shown to the user
      * @return the number entered
      */
@@ -53,9 +53,9 @@ public class InputHelper {
     }
 
     /**
-     * Reads a whole number that is greater than zero.
+     * This reads a whole number that is more than zero.
      *
-     * @param scanner the scanner to read from
+     * @param scanner the scanner used to read what the user types
      * @param prompt  the text shown to the user
      * @return the number entered
      */
@@ -70,9 +70,9 @@ public class InputHelper {
     }
 
     /**
-     * Reads a decimal number (can be negative, e.g. a temperature).
+     * This reads a decimal number (it can be negative, e.g. a temperature).
      *
-     * @param scanner the scanner to read from
+     * @param scanner the scanner used to read what the user types
      * @param prompt  the text shown to the user
      * @return the number entered
      */
@@ -88,9 +88,9 @@ public class InputHelper {
     }
 
     /**
-     * Reads a decimal number that is zero or more.
+     * This reads a decimal number that is zero or more.
      *
-     * @param scanner the scanner to read from
+     * @param scanner the scanner used to read what the user types
      * @param prompt  the text shown to the user
      * @return the number entered
      */
@@ -105,9 +105,9 @@ public class InputHelper {
     }
 
     /**
-     * Reads text that is not empty.
+     * This reads text that is not empty.
      *
-     * @param scanner the scanner to read from
+     * @param scanner the scanner used to read what the user types
      * @param prompt  the text shown to the user
      * @return the text entered, trimmed
      */
@@ -123,9 +123,9 @@ public class InputHelper {
     }
 
     /**
-     * Reads a date in the format dd/mm/yyyy.
+     * This reads a date in the format dd/mm/yyyy.
      *
-     * @param scanner the scanner to read from
+     * @param scanner the scanner used to read what the user types
      * @param prompt  the text shown to the user
      * @return the date entered, as text
      */
@@ -141,9 +141,9 @@ public class InputHelper {
     }
 
     /**
-     * Reads an email address.
+     * This reads an email address.
      *
-     * @param scanner the scanner to read from
+     * @param scanner the scanner used to read what the user types
      * @param prompt  the text shown to the user
      * @return the email entered
      */
@@ -159,9 +159,9 @@ public class InputHelper {
     }
 
     /**
-     * Reads a phone number.
+     * This reads a phone number.
      *
-     * @param scanner the scanner to read from
+     * @param scanner the scanner used to read what the user types
      * @param prompt  the text shown to the user
      * @return the phone number entered
      */
@@ -177,9 +177,9 @@ public class InputHelper {
     }
 
     /**
-     * Asks a yes/no question.
+     * This asks a yes/no question.
      *
-     * @param scanner the scanner to read from
+     * @param scanner the scanner used to read what the user types
      * @param prompt  the question shown to the user
      * @return true for yes, false for no
      */
@@ -200,7 +200,7 @@ public class InputHelper {
     // ---------- Checking values (also used by the classes and by unit tests) ----------
 
     /**
-     * Checks a date is written as dd/mm/yyyy with sensible values.
+     * This checks a date is written as dd/mm/yyyy with sensible values.
      *
      * @param text the text to check
      * @return true if it is a valid date
@@ -236,7 +236,7 @@ public class InputHelper {
     }
 
     /**
-     * Checks an email looks sensible: no spaces, one @, and a dot after the @.
+     * This checks an email looks sensible: no spaces, one @, and a dot after the @.
      *
      * @param text the text to check
      * @return true if it looks like an email address
@@ -254,7 +254,7 @@ public class InputHelper {
     }
 
     /**
-     * Checks a phone number has 7 to 15 digits, with an optional leading +.
+     * This checks a phone number has 7 to 15 digits, with an optional + at the start.
      * Spaces are ignored.
      *
      * @param text the text to check

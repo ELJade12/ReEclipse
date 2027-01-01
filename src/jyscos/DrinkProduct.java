@@ -1,7 +1,7 @@
 package jyscos;
 
 /**
- * A drink, such as juice or water. It has a volume in millilitres.
+ * This is a drink, such as juice or water. It has a volume in millilitres.
  *
  * Student number: 21327332
  */
@@ -10,7 +10,7 @@ public class DrinkProduct extends Product {
     private int volumeMl;
 
     /**
-     * Creates a drink.
+     * This creates a drink.
      *
      * @param id       unique id
      * @param name     product name
@@ -24,11 +24,13 @@ public class DrinkProduct extends Product {
         setVolumeMl(volumeMl);
     }
 
+    /** @return the type name for a drink */
     @Override
     public String getType() {
         return Product.DRINK;
     }
 
+    /** @return the volume in millilitres as text */
     @Override
     public String getExtraDetail() {
         return String.valueOf(volumeMl);
@@ -40,7 +42,7 @@ public class DrinkProduct extends Product {
     }
 
     /**
-     * Sets the volume.
+     * This sets the volume.
      *
      * @param volumeMl the new volume in millilitres (must be above 0)
      * @throws IllegalArgumentException if the volume is not above 0
@@ -52,6 +54,7 @@ public class DrinkProduct extends Product {
         this.volumeMl = volumeMl;
     }
 
+    /** @return the normal product text with the volume on the end */
     @Override
     public String toString() {
         return super.toString() + " | Volume: " + volumeMl + " ml";

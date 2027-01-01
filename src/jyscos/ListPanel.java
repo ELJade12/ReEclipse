@@ -19,9 +19,9 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 
 /**
- * The screen layout shared by the Products, Customers and Orders tabs: a search
+ * This is the screen layout that the Products, Customers and Orders tabs all share. It has a search
  * box at the top, a table in the middle and Add / Edit / Delete buttons at the
- * bottom. Each tab extends this class and only supplies the table rows and what
+ * bottom. Each tab extends this class and only says what goes in the table rows and what
  * the buttons do. The first column of every table must be the record's id.
  *
  * Student number: 21327332
@@ -44,7 +44,7 @@ public abstract class ListPanel extends JPanel implements ActionListener {
     private String recordName;
 
     /**
-     * Builds the panel. A subclass must call {@link #refresh()} at the end of its
+     * This builds the panel. A subclass must call {@link #refresh()} at the end of its
      * own constructor, once its own fields are set.
      *
      * @param columnNames   the table column headings (the first is the id)
@@ -62,7 +62,7 @@ public abstract class ListPanel extends JPanel implements ActionListener {
                 return false;
             }
 
-            // Gives the table the real type of each column so clicking a header sorts numbers properly.
+            // This gives the table the real type of each column, so clicking a header sorts the numbers properly.
             @Override
             public Class<?> getColumnClass(int column) {
                 if (getRowCount() > 0 && getValueAt(0, column) != null) {
@@ -119,6 +119,13 @@ public abstract class ListPanel extends JPanel implements ActionListener {
         add(bottom, BorderLayout.SOUTH);
     }
 
+    /**
+     * This makes a button that tells this panel when it is clicked.
+     *
+     * @param text the words on the button
+     * @param command the command name used to tell the buttons apart
+     * @return the new button
+     */
     private JButton makeButton(String text, String command) {
         JButton button = new JButton(text);
         button.setActionCommand(command);
@@ -129,32 +136,32 @@ public abstract class ListPanel extends JPanel implements ActionListener {
     // ----------------------------------------- what each tab has to supply
 
     /**
-     * Adds a row to the table for every record that matches the search text,
+     * This adds a row to the table for every record that matches the search text,
      * by calling {@link #addRow(Object[])}.
      *
      * @param searchText the text typed in the search box (empty means show everything)
      */
     protected abstract void fillTable(String searchText);
 
-    /** Asks the user for a new record and adds it. */
+    /** This asks the user for a new record and adds it. */
     protected abstract void addRecord();
 
     /**
-     * Lets the user change a record.
+     * This lets the user change a record.
      *
      * @param id the id of the selected record
      */
     protected abstract void editRecord(int id);
 
     /**
-     * Deletes a record (after asking the user to confirm).
+     * This deletes a record, after asking the user to confirm.
      *
      * @param id the id of the selected record
      */
     protected abstract void deleteRecord(int id);
 
     /**
-     * Shows the full details of a record. Only used by tabs with a View button.
+     * This shows the full details of a record. It is only used by tabs that have a View button.
      *
      * @param id the id of the selected record
      */
@@ -162,14 +169,14 @@ public abstract class ListPanel extends JPanel implements ActionListener {
     }
 
     /**
-     * Clears any extra filters a tab has added. Called when "Show all" is clicked.
-     * A tab with its own filters overrides this.
+     * This clears any extra filters a tab has added. It is called when "Show all" is clicked.
+     * A tab that has its own filters overrides this.
      */
     protected void resetFilters() {
     }
 
     /**
-     * Lets a tab add its own filter controls to the search bar. A control added
+     * This lets a tab add its own filter controls to the search bar. A control added
      * here should use the action command "search" so that changing it redraws the table.
      *
      * @param control the control to add
@@ -178,16 +185,14 @@ public abstract class ListPanel extends JPanel implements ActionListener {
         searchPanel.add(control);
     }
 
-    /** @return the command that makes the table redraw (for use by filter controls) */
+    /** @return the command that makes the table redraw (for filter controls to use) */
     protected static String searchCommand() {
         return SEARCH;
     }
 
     // ------------------------------------------------------ shared helpers
 
-    /**
-     * Rebuilds the table from the current data and the current search text.
-     */
+    /** This rebuilds the table from the current data and the current search text. */
     public void refresh() {
         model.setRowCount(0);
         fillTable(searchField.getText().trim());
@@ -195,7 +200,7 @@ public abstract class ListPanel extends JPanel implements ActionListener {
     }
 
     /**
-     * Adds one row to the table.
+     * This adds one row to the table.
      *
      * @param row the values for the row, in column order
      */
@@ -204,7 +209,7 @@ public abstract class ListPanel extends JPanel implements ActionListener {
     }
 
     /**
-     * Checks whether some text contains the search text, ignoring upper/lower case.
+     * This checks whether some text contains the search text, ignoring upper/lower case.
      *
      * @param text   the text to look in
      * @param search the text to look for (empty matches everything)
@@ -224,7 +229,7 @@ public abstract class ListPanel extends JPanel implements ActionListener {
     }
 
     /**
-     * Shows an error message.
+     * This shows an error message.
      *
      * @param message the text to show
      */
@@ -233,7 +238,7 @@ public abstract class ListPanel extends JPanel implements ActionListener {
     }
 
     /**
-     * Shows an information message.
+     * This shows an information message.
      *
      * @param message the text to show
      */
@@ -242,7 +247,7 @@ public abstract class ListPanel extends JPanel implements ActionListener {
     }
 
     /**
-     * Asks a yes / no question.
+     * This asks a yes / no question.
      *
      * @param question the question to ask
      * @return true if the user chose Yes
@@ -255,6 +260,7 @@ public abstract class ListPanel extends JPanel implements ActionListener {
 
     // ----------------------------------------------------- button clicks
 
+    /** This handles the search box and every button, then redraws the table. */
     @Override
     public void actionPerformed(ActionEvent ae) {
         String command = ae.getActionCommand();

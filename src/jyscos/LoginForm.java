@@ -11,8 +11,8 @@ import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 
 /**
- * The form for logging in, or (the first time the program runs) for creating
- * the first account. The create version has an extra "confirm password" box.
+ * This is the form for logging in. The first time the program runs it is used to create
+ * the first account instead. The create version has an extra "confirm password" box.
  *
  * Student number: 21327332
  */
@@ -24,7 +24,7 @@ public class LoginForm extends JPanel {
     private JPasswordField confirmField;
 
     /**
-     * Creates the form.
+     * This creates the form.
      *
      * @param createMode true to ask for the password twice (creating an account)
      */
@@ -64,7 +64,7 @@ public class LoginForm extends JPanel {
     }
 
     /**
-     * Shows the form in a pop-up.
+     * This shows the form in a pop-up.
      *
      * @param parent     the component the pop-up appears over (null for the screen centre)
      * @param createMode true to create an account, false to log in

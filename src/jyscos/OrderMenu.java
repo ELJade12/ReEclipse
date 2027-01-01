@@ -5,8 +5,8 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 /**
- * The console screens for orders: add, view all, view one, edit and delete.
- * It asks the user for input and passes the work to the managers.
+ * These are the console screens for orders: add, view all, view one, edit and delete.
+ * It asks the user for input and passes the work on to the managers.
  * Stock goes down when a product is added to an order, and goes back up if the
  * product is removed from the order or the order is cancelled or deleted.
  *
@@ -27,7 +27,7 @@ public class OrderMenu {
     private CustomerManager customers;
 
     /**
-     * Creates the order menu.
+     * This creates the order menu.
      *
      * @param scanner   the shared scanner for console input
      * @param orders    the order store
@@ -42,7 +42,7 @@ public class OrderMenu {
         this.customers = customers;
     }
 
-    /** Task 10: shows the order menu and loops until the user goes back. */
+    /** Task 10: shows the order menu and keeps looping until the user goes back. */
     public void run() {
         boolean running = true;
         while (running) {
@@ -88,8 +88,8 @@ public class OrderMenu {
     }
 
     /**
-     * Asks the user for an order id and returns the matching order.
-     * Prints a message and returns null if there is no match.
+     * This asks the user for an order id and gives back the matching order.
+     * It prints a message and gives back null if there is no match.
      */
     private Order askForOrder() {
         if (orders.isEmpty()) {
@@ -105,8 +105,8 @@ public class OrderMenu {
     }
 
     /**
-     * Asks the user for a customer id and returns the matching customer.
-     * Prints a message and returns null if there is no match.
+     * This asks the user for a customer id and gives back the matching customer.
+     * It prints a message and gives back null if there is no match.
      */
     private Customer askForCustomer() {
         int id = InputHelper.readInt(scanner, "Enter the customer ID: ");
@@ -118,7 +118,7 @@ public class OrderMenu {
     }
 
     /**
-     * Asks for a product and a quantity, takes that many out of stock and adds
+     * This asks for a product and a quantity, takes that many out of stock and adds
      * them to the order.
      *
      * @param order the order to add to
@@ -148,7 +148,7 @@ public class OrderMenu {
     }
 
     /**
-     * Puts everything in an order back into stock. Products that have been
+     * This puts everything in an order back into stock. Products that have been
      * deleted since the order was made are skipped.
      *
      * @param order the order whose products should be put back
@@ -273,7 +273,7 @@ public class OrderMenu {
     }
 
     /**
-     * Removes one product from an order and puts its stock back.
+     * This removes one product from an order and puts its stock back.
      *
      * @param order the order being edited
      */
@@ -295,7 +295,7 @@ public class OrderMenu {
     }
 
     /**
-     * Changes how many of one product are in an order, and adjusts the stock to match.
+     * This changes how many of one product are in an order, and adjusts the stock to match.
      *
      * @param order the order being edited
      */
